@@ -142,51 +142,88 @@ To eliminate tedious manual re-entry:
 
 ## 📸 System Showcase & Screenshots
 
-### 1. Interactive 3D Vault Gateway (Real-Time Physics & Facet Shading)
-*Recruiter-grade 3D login screen featuring interactive rotating emerald, diamond, ruby, and sapphire faceted crystals.*
-<div align="center">
-  <img src="./screenshots/00_vault_3d_login_live.png" alt="3D Vault Login Live" width="90%" />
-</div>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./screenshots/00_vault_3d_login_live.png"><img src="./screenshots/00_vault_3d_login_live.png" alt="3D Vault Login Live" width="100%" /></a>
+      <br />
+      <strong>1. Interactive 3D Vault Gateway</strong>
+      <br />
+      <sub>Custom HTML5 Canvas polyhedral gemstone shader (Lambertian + Phong specular facets) with inertia drag physics.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./screenshots/04_inventory_master_live.png"><img src="./screenshots/04_inventory_master_live.png" alt="Boxes and Gemstone Inventory Master" width="100%" /></a>
+      <br />
+      <strong>2. Boxes &amp; Packet Inventory Master</strong>
+      <br />
+      <sub>168 vault box containers, 129 seeded gem varieties, Reed-Solomon batch QR label printing &amp; automated local SQLite WAL backups.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./screenshots/02_inventory_cost_masked_role.jpg"><img src="./screenshots/02_inventory_cost_masked_role.jpg" alt="Inventory Cost Masked" width="100%" /></a>
+      <br />
+      <strong>3. Zero-Trust Cost Price Masking</strong>
+      <br />
+      <sub>Sales representatives can safely present tablets to clients with wholesale costs &amp; margins obfuscated.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./screenshots/03_inventory_cost_revealed_master.jpg"><img src="./screenshots/03_inventory_cost_revealed_master.jpg" alt="Inventory Cost Revealed" width="100%" /></a>
+      <br />
+      <strong>4. Master Vault Unlocked (PIN <code>2014</code>)</strong>
+      <br />
+      <sub>PBKDF2-HMAC-SHA256 verification instantaneously reveals purchase costs, margins, and aggregate valuation.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./screenshots/05_sales_invoicing_live.png"><img src="./screenshots/05_sales_invoicing_live.png" alt="Sales Invoicing Live" width="100%" /></a>
+      <br />
+      <strong>5. Sales Invoicing &amp; Inventory Sync</strong>
+      <br />
+      <sub>Commercial billing with packet millicarat deduction, split payments, Angadia courier tracking &amp; printed bills.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./screenshots/06_brokerage_deals_live.png"><img src="./screenshots/06_brokerage_deals_live.png" alt="Third Party Brokerage Deals" width="100%" /></a>
+      <br />
+      <strong>6. Third-Party Brokerage &amp; Commission Engine</strong>
+      <br />
+      <sub>Tracks buyer–seller brokerage deals cleanly without tying up house vault inventory capital.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="./screenshots/07_profit_waterfall_analytics_live.png"><img src="./screenshots/07_profit_waterfall_analytics_live.png" alt="Profit Waterfall and Reports" width="75%" /></a>
+      <br />
+      <strong>7. Executive P&amp;L Waterfall &amp; Financial Analytics</strong>
+      <br />
+      <sub>Net Trading Profit computation after lab certifications, lapidary costs, and armored transit expenses.</sub>
+    </td>
+  </tr>
+</table>
 
-<br/>
+---
 
-### 2. Zero-Trust Role-Based Access: Cost Price Masking
-*Sales representatives can safely present stock to clients with wholesale margins strictly concealed.*
-<div align="center">
-  <img src="./screenshots/02_inventory_cost_masked_role.jpg" alt="Inventory Cost Masked" width="90%" />
-</div>
+## 🧭 Program Structure
 
-<br/>
-
-### 3. Master Vault Mode: Wholesale Valuation Unlocked (PIN 2014)
-*One-click unlocking reveals purchase costs, gross margins, and aggregate inventory valuation.*
-<div align="center">
-  <img src="./screenshots/03_inventory_cost_revealed_master.jpg" alt="Inventory Cost Revealed" width="90%" />
-</div>
-
-<br/>
-
-### 4. Sales Invoicing & Real-Time Inventory Sync
-*Commercial billing engine with packet auto-deduction, split-payments, Angadia courier tracking, and terms.*
-<div align="center">
-  <img src="./screenshots/05_sales_invoicing_live.png" alt="Sales Invoicing Live" width="90%" />
-</div>
-
-<br/>
-
-### 5. Third-Party Brokerage Engine (100% Service Profit)
-*Tracks deals brokered between external buyers and sellers without holding capital in inventory.*
-<div align="center">
-  <img src="./screenshots/06_brokerage_deals_live.png" alt="Third Party Brokerage Deals" width="90%" />
-</div>
-
-<br/>
-
-### 6. Executive P&L Financial Waterfall & Analytics
-*Business intelligence dashboard calculating Net Trading Profit after Lab Certifications, Lapidary, and Armored Transit expenses.*
-<div align="center">
-  <img src="./screenshots/07_profit_waterfall_analytics_live.png" alt="Profit Waterfall and Reports" width="90%" />
-</div>
+```text
+Gem-Vault/
+├── backend/
+│   ├── server.py                        # FastAPI async server + SQLite WAL persistence (gemvault_local.db)
+│   └── tests/                           # test_bare_shell_verification.py, test_features_verification.py,
+│                                        # test_frontend_serving.py (6/6 passing) & test_full_system_smoke.py
+├── frontend/
+│   ├── src/
+│   │   ├── Gemstone3D.tsx               # Zero-library HTML5 Canvas 3D gemstone renderer (Euler rotation + Phong glow)
+│   │   ├── PacketQrModal.tsx & QrScannerModal.tsx  # Zero-dependency Reed-Solomon QR generator & camera scanner
+│   │   ├── *Modal.tsx                   # CloudSync, GstSettings, LocalBackup, InvoiceViewer & WhatsApp handoff modals
+│   │   └── pages/                       # Inventory, Purchases, PurchaseForm, SaleForm, SaleDetail, Brokerage, Buyers, Assets, Expenses, Reports
+│   └── sync-docs.js                     # Builds GitHub Pages output directly into ./docs
+├── docs/                                # Live static web deployment (https://ridhaant.github.io/Gem-Vault/)
+├── screenshots/                         # 3D animated SVGs (3d_gem_hero.svg, 3d_architecture_diagram.svg) + 9 UI captures
+├── docker-compose.yml & Launch_GemVault.* # Container stack & air-gapped desktop/USB installers
+└── CLIENT_HANDOVER_GUIDE.md             # Operational handover & client documentation
+```
 
 ---
 
