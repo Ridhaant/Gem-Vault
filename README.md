@@ -25,8 +25,8 @@
 
 ### 🌟 Try the Live Web Demo
 > **URL:** **[https://ridhaant.github.io/Gem-Vault/](https://ridhaant.github.io/Gem-Vault/)**  
-> **Master Vault Passcode:** `2014`  
-> *(Runs 100% in-browser via Reactive IndexedDB v5 with zero backend requirement! Rotate and inspect 3D gemstones, generate QR labels, simulate high-value diamond/ruby sales, and test wholesale cost revealing.)*
+> **Vault Demo Login:** Click **`Unlock Local Vault →`**, enter Email `admin@shreejigems.com` (or any email in static mock mode) + Master Vault Passcode **`2014`**  
+> *(Runs 100% in-browser via Reactive IndexedDB + `handleMockApi` when `127.0.0.1:8000` is unreachable! Rotate 3D gemstones, inspect packet inventory (`ex/1`, carats, pcs, mm size), generate QR labels, simulate diamond/ruby sales, and unmask wholesale costs.)*
 
 </div>
 
@@ -220,7 +220,7 @@ Gem-Vault/
 │   │   └── pages/                       # Inventory, Purchases, PurchaseForm, SaleForm, SaleDetail, Brokerage, Buyers, Assets, Expenses, Reports
 │   └── sync-docs.js                     # Builds GitHub Pages output directly into ./docs
 ├── docs/                                # Live static web deployment (https://ridhaant.github.io/Gem-Vault/)
-├── screenshots/                         # 3D animated SVGs (3d_gem_hero.svg, 3d_architecture_diagram.svg) + 9 UI captures
+├── screenshots/                         # 3D animated SVGs (3d_gem_hero.svg, 3d_architecture_diagram.svg, packet-vault-3d.svg) + 9 UI captures
 ├── docker-compose.yml & Launch_GemVault.* # Container stack & air-gapped desktop/USB installers
 └── CLIENT_HANDOVER_GUIDE.md             # Operational handover & client documentation
 ```
@@ -308,18 +308,23 @@ For a comprehensive, executive-ready breakdown designed for gemstone dealers and
 
 ---
 
-## 👨‍💻 Engineering Highlights for Technical Recruiters
+## 3D Polyhedral Vector Pipeline &amp; Air-Gapped Packet Vault Internals
 
-| Engineering Dimension | Implementation Details |
-| :--- | :--- |
-| **Frontend Framework** | React 19, TypeScript 5.8, React Router 7, Vite 8 |
-| **Computer Graphics** | Custom 3D Polyhedral Vector Projection Canvas Shader (Lambertian + Phong lighting) |
-| **Backend & Concurrency** | FastAPI (ASGI async), Python 3.11, Pydantic v2 |
-| **Storage Architecture** | Dual-Tier Sync: Client-side IndexedDB v5 + Local SQLite with Write-Ahead Logging (WAL) |
-| **Cryptographic RBAC** | PBKDF2 HMAC-SHA256 hashing with secure memory-only session elevation tokens |
-| **Numeric Precision** | Fixed-point integer millicarat arithmetic ($0.001\text{ ct}$) avoiding IEEE-754 errors |
-| **Offline Reliability** | 100% Air-Gapped guarantee, zero third-party network egress, automated weekly JSON backups |
-| **Barcode / QR Engine** | Zero-dependency TypeScript Reed-Solomon polynomial encoder with printable gem parcel layout engine |
+<div align="center">
+  <img src="./screenshots/packet-vault-3d.svg" alt="GemVault 3D Polyhedral Vector Math, 0.001 ct Millicarat Arithmetic and SQLite WAL Engine" width="100%" />
+</div>
+
+## 👨‍💻 Skills Applied &amp; Engineering Learnings (Recruiter &amp; Interview Reference)
+
+| Engineering Dimension | Implementation Details | What Was Learned &amp; Proven |
+| :--- | :--- | :--- |
+| **Frontend Framework** | React 19, TypeScript 5.8, React Router 7 (`HashRouter`), Vite 8 | Delivering identical CRUD/inventory UX across live local FastAPI and zero-server GitHub Pages (`api.ts` -&gt; `handleMockApi`). |
+| **3D Computer Graphics** | Custom Pure-TS HTML5 Canvas 3D Polyhedral Shader (`Gemstone3D.tsx`, 410 LOC) | Implementing Euler rotation matrices, cross-product face normals, back-face culling, Phong highlights, and inertia drag with zero external 3D library bloat. |
+| **Backend &amp; Concurrency** | FastAPI (ASGI async), Python 3.11+, Pydantic v2 (`backend/server.py`, `3,692` LOC) | Structuring normalized SQLite tables (`packets`, `sales`, `purchases`, `brokerage_deals`) with `PRAGMA foreign_keys = ON` and `busy_timeout = 5000`. |
+| **Storage Architecture** | Dual-Tier Offline Persistence: SQLite WAL Mode (`journal_mode = WAL`) + Browser IndexedDB (`offlineDb.ts`) | Enabling non-blocking concurrent reads during batch writes in SQLite while keeping multi-megabyte packet catalogs resilient in browser storage. |
+| **Cryptographic Cost Masking** | Role-gated UI masking with passcode `2014` + PBKDF2 hashing in local/backend flows | Protecting wholesale supplier purchase prices from leaking when field agents showcase packets on client-facing tablets. |
+| **Numeric Precision** | Fixed-point integer millicarat math (`0.001 ct` via `Math.round(w * 1000)`) + `Decimal` in Python | Eliminating IEEE-754 float drift during partial packet splits and reverse 18% GST extraction. |
+| **Barcode / QR &amp; QA** | Embedded `qrcodegen.js` Reed-Solomon QR generator + `6/6` bare-shell &amp; frontend-serving `pytest` checks | Verifying clean `0`-row initial vault state paired with `129` pre-seeded gemological varieties before handover. |
 
 ---
 
